@@ -1,0 +1,12 @@
+temp4cast:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: aq4cast
+      dataset: landing
+      threads: 4
+      timeout_seconds: 300
+      retries: 1
+      location: asia-southeast1

@@ -1,0 +1,26 @@
+name: 'temp4cast'
+version: '1.0.0'
+config-version: 2
+
+profile: 'temp4cast'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  temp4cast:
+    staging:
+      +materialized: view
+      # +schema: staging
+    marts:
+      +materialized: incremental
+      # +schema: marts
+      +on_schema_change: sync_all_columns

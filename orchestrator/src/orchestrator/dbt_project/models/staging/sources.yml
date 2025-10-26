@@ -1,0 +1,40 @@
+version: 2
+
+sources:
+  - name: landing
+    description: Raw weather data from API
+    database: aq4cast
+    schema: landing
+    
+    tables:
+      - name: hourly_meteo_data
+        description: Hourly temperature readings from weather API
+        columns:
+          - name: data_date
+            description: Time of temperature reading
+            tests:
+              - not_null
+          - name: temperature_2m
+            description: Temperature in Celsius
+          - name: relative_humidity_2m
+            description: Relative Humidity percentage
+          - name: dew_point_2m
+            description: Dew point 2m
+          - name: precipitation
+            description: Precipitation
+
+      - name: forecast_meteo_data
+        description: Next 24h temperature forecasts from weather API
+        columns:
+          - name: data_date
+            description: Time of temperature reading
+            tests:
+              - not_null
+          - name: temperature_2m
+            description: Temperature in Celsius
+          - name: relative_humidity_2m
+            description: Relative Humidity percentage
+          - name: dew_point_2m
+            description: Dew point 2m
+          - name: precipitation
+            description: Precipitation
