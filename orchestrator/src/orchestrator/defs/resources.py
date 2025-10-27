@@ -23,6 +23,9 @@ class BigQueryConfig(ConfigurableResource):
     dataset_id: str = "landing"
     landing_meteo_table: str = "hourly_meteo_data"
     landing_forecast_table: str = "hourly_forecast_data"
+    feature_meteo_table: str = "hourly_meteo_features"
+    feature_forecast_table: str = "forecast_meteo_features"
+    prediction_table: str = "predictions"
 
 
 class BigQueryClientResource(ConfigurableResource):
